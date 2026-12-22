@@ -1,0 +1,14 @@
+name: サイトのチェック
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取ってくる
+        uses: actions/checkout@v4
+      - name: HTML のファイルを数える
+        run: ls -l *.html
+      - name: リンク切れを確かめる
+        run: python3 scripts/check_links.py
